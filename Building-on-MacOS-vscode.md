@@ -6,7 +6,7 @@ We’re going to install a different debugger instead. Then our goal is to find 
 - Install the ‘CodeLLDB’ extension for VS Code
     - Go to menu ‘Code’ -> ‘Preferences’ -> ‘Extensions’
     - Find extension named ‘CodeLLDB’ and install it 
-- Discover python version, used by the ‘CodeLLDB’ extension
+- Setup basic c++ project
     - Open your c++ project (or create a basic one)
     - Build it
     - Add ‘launch.json’ file into ‘.vscode’ directory (or edit the existent one)
@@ -30,15 +30,17 @@ We’re going to install a different debugger instead. Then our goal is to find 
     ]
 }
 ```
-
+    
+- Discover python system path variable
     - Set a breakpoint anywhere and run newly created debugging session
-    - When paused, open ‘Debug console’ tab and execute 'script import sys; print(sys.path)'
+    - When paused, open ‘Debug console’ tab and execute `script import sys; print(sys.path)`
     - For instance, here I got the following results:
 
 ```
 ['/Users/agromov/.vscode/extensions/vadimcn.vscode-lldb-1.6.10/lldb/lib', '/usr/local/bin/OpenImageDebugger', '/Users/agromov/.vscode/extensions/vadimcn.vscode-lldb-1.6.10', '/Users/agromov/.vscode/extensions/vadimcn.vscode-lldb-1.6.10/adapter', '/Users/agromov/.vscode/extensions/vadimcn.vscode-lldb-1.6.10/lldb/lib/lldb-python', '/Users/agromov/.vscode/extensions/vadimcn.vscode-lldb-1.6.10/lldb/lib/python39.zip', '/Users/agromov/.vscode/extensions/vadimcn.vscode-lldb-1.6.10/lldb/lib/python3.9', '/Users/agromov/.vscode/extensions/vadimcn.vscode-lldb-1.6.10/lldb/lib/python3.9/lib-dynload', '/Users/agromov/.vscode/extensions/vadimcn.vscode-lldb-1.6.10/lldb/lib/python3.9/site-packages', '/Users/agromov/.vscode/extensions/vadimcn.vscode-lldb-1.6.10/lldb/lib/python3.9/site-packages/setuptools-56.0.0-py3.9.egg', '/Users/agromov/.vscode/extensions/vadimcn.vscode-lldb-1.6.10/lldb/lib/python3.9/site-packages/pip-21.0.1-py3.9.egg', '.']
 ```
-
+    
+- Discover python library, used by the ‘CodeLLDB’ extension
     - You have to find a directory, which contains `libpython*.dylib` file inside. In my case, the linked python library is located under ‘/Users/agromov/.vscode/extensions/vadimcn.vscode-lldb-1.6.10/lldb/lib’ in file `libpython39.dylib`
     - Jot path to this file down, because it will be needed in the following steps
 - Discover python include directory
