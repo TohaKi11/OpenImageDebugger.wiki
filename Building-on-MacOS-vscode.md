@@ -41,7 +41,7 @@ We’re going to install a different debugger instead. Then our goal is to find 
 ```
     
 - Discover python library, used by the ‘CodeLLDB’ extension
-    - You have to find a directory, which contains `libpython*.dylib` file inside. In my case, the linked python library is located under ‘/Users/agromov/.vscode/extensions/vadimcn.vscode-lldb-1.6.10/lldb/lib’ in file `libpython39.dylib`
+    - You have to find a directory, which contains `libpython*.dylib` file inside. In my case, the linked python library is located under `/Users/agromov/.vscode/extensions/vadimcn.vscode-lldb-1.6.10/lldb/lib/libpython39.dylib`
     - Jot path to this file down, because it will be needed in the following steps
 - Discover python include directory
     - Since `CodeLLDB` doesn’t contain python include files, we have to provide include files from system python. Such directory must contain file named ‘Python.h’ and bunch of others

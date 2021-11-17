@@ -2,15 +2,15 @@ On MacOS debugging of C++ code is possible by using `lldb` debugger. Open Image 
 
 In order to properly compile the plugin, you must make sure it is linked against the same python library binary used by `lldb`. Depending on the IDE you're using you may interract with different versions of `lldb`.
 
-In order to proceed, you have to discover two python paths:
-- include directory
-- library file
+In order to proceed, you have to discover two paths:
+- python include directory
+- python library file
 
 Instructions for python discovery for different `lldb` versions:
 - [System-wide LLDB](Building-on-MacOS-lldb)
 - [Visual Studio Code](Building-on-MacOS-vscode)
 
-Finally you can proceed with the normal compilation instructions:
+Finally you can proceed with the normal compilation instructions. Insert discovered python path in cmake command. Don't use sudo during installation 
 
 ```
 git clone https://github.com/OpenImageDebugger/OpenImageDebugger.git
@@ -19,7 +19,7 @@ git submodule init
 git submodule update
 
 mkdir build && cd build
-cmake .. -DCMAKE_BUILD_TYPE=release -DCMAKE_INSTALL_PREFIX=/usr/local/bin -DLLDB_PYTHON3_LIBRARY="/Users/agromov/.vscode/extensions/vadimcn.vscode-lldb-1.6.10/lldb/lib/libpython39.dylib" -DLLDB_PYTHON3_INCLUDE_DIR="/usr/local/Frameworks/Python.framework/Versions/3.9/include/python3.9"
+cmake .. -DCMAKE_BUILD_TYPE=release -DCMAKE_INSTALL_PREFIX=/usr/local/bin -DLLDB_PYTHON3_LIBRARY="__insert_discovered_python_library_file_path__" -DLLDB_PYTHON3_INCLUDE_DIR="__insert_discovered_python_include_directory_path__"
 make -j4
 make install
 ```
@@ -29,7 +29,7 @@ Now let's test it (only in case of system-wide `lldb`):
 ```
 c++ ../testbench/main.cpp -std=c++11 -g -o test
 lldb test
-command script import /path/to/installation/folder/OpenImageDebugger/oidwindow.app/Contents/MacOS/oid.py
+command script import /usr/local/bin/OpenImageDebugger/oid.py
 break set -f main.cpp -l 344
 run
 ```
