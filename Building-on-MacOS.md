@@ -1,23 +1,14 @@
-In order to properly compile the plugin, you must make sure it is linked against the same python lib binary used by `lldb`. To find out this path, run:
+On MacOS debugging of C++ code is possible by using 'lldb' debugger. Open Image Debugger is using python interface of 'lldb' for getting debug variables.
 
-```
-lldb
-(lldb) script
-Python Interactive Interpreter. To exit, type 'quit()', 'exit()' or Ctrl-D.
->>> import sys; print(sys.path)
-```
+In order to properly compile the plugin, you must make sure it is linked against the same python library binary used by `lldb`. Depending on the IDE you're using you may interract with different versions of 'lldb'.
 
-For instance, here I got the following results:
+In order to proceed, you have to discover two python paths:
+- include directory
+- library file
 
-```
-['/Applications/Xcode.app/Contents/SharedFrameworks/LLDB.framework/Versions/A', '/Applications/Xcode.app/Contents/SharedFrameworks/LLDB.framework/Resources/Python3', '/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.7/lib/python37.zip', '/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.7/lib/python3.7', '/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.7/lib/python3.7/lib-dynload', '/Users/claudio.fernandes/Library/Python/3.7/lib/python/site-packages', '/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.7/lib/python3.7/site-packages', '.']
-```
-
-In my case, the linked python is located under `/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.7/lib/python3.7`. Finally, to link OpenImageDebugger against this specific python version, set the `PKG_CONFIG_PATH` environment variable to the folder `lib/pkgconfig` inside this python path, but do it before running qmake. In my case, I ran:
-
-```
-export PKG_CONFIG_PATH=/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/Current/lib/pkgconfig
-```
+Instructions for python discovery for different 'lldb' versions:
+- [System-wide LLDB](Building-on-MacOS-lldb)
+- [Visual Studio Code](Building-on-MacOS-vscode)
 
 Finally you can proceed with the normal compilation instructions:
 
@@ -26,13 +17,14 @@ git clone https://github.com/OpenImageDebugger/OpenImageDebugger.git
 cd OpenImageDebugger
 git submodule init
 git submodule update
+
 mkdir build && cd build
-qmake .. BUILD_MODE=release PREFIX=/path/to/installation/folder
+cmake .. -DCMAKE_BUILD_TYPE=release -DCMAKE_INSTALL_PREFIX=/usr/local/bin -DLLDB_PYTHON3_LIBRARY="/Users/agromov/.vscode/extensions/vadimcn.vscode-lldb-1.6.10/lldb/lib/libpython39.dylib" -DLLDB_PYTHON3_INCLUDE_DIR="/usr/local/Frameworks/Python.framework/Versions/3.9/include/python3.9"
 make -j4
 make install
-```
 
-Now let's test it:
+
+Now let's test it (only in case of system-wide 'lldb'):
 ```
 c++ ../testbench/main.cpp -std=c++11 -g -o test
 lldb test
