@@ -37,7 +37,7 @@ mkdir build && cd build
 
     3.2. If `lldb` uses python framework
     ```
-    cmake .. -DCMAKE_BUILD_TYPE=release -DCMAKE_INSTALL_PREFIX=/usr/local/bin -DAPPLE_LLDB_PYTHON3_INCLUDE_DIR="__insert_discovered_python_include_directory_path__" -SAPPLE_LLDB_PYTHON3_FRAMEWORK_DIR="__insert_discovered_python_framework_directory_path__"
+    cmake .. -DCMAKE_BUILD_TYPE=release -DCMAKE_INSTALL_PREFIX=/usr/local/bin -DAPPLE_LLDB_PYTHON3_INCLUDE_DIR="__insert_discovered_python_include_directory_path__" -DAPPLE_LLDB_PYTHON3_FRAMEWORK_DIR="__insert_discovered_python_framework_directory_path__"
     ```
 
 4. Build and install project
