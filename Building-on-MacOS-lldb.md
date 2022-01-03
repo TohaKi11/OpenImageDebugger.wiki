@@ -4,7 +4,7 @@ To find out the path of python library used by system-wide `lldb`, run:
 lldb
 (lldb) script
 Python Interactive Interpreter. To exit, type 'quit()', 'exit()' or Ctrl-D.
->>> import sys; print(sys.path)
+>>> script import sys; print(sys.path)
 ```
 
 For instance, here I got the following results:
